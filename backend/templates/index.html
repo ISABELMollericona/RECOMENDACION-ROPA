@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2196F3">
+    <meta name="description" content="Recomendador de Outfits con IA">
+    <title>Outfit Recommender</title>
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="icon" type="image/png" href="/static/images/icon-192.png">
+    <link rel="apple-touch-icon" href="/static/images/icon-192.png">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div id="app" class="container">
+        <header class="header">
+            <h1>Recomendador de Outfits</h1>
+            <p class="subtitle">Impulsado por IA</p>
+        </header>
+
+        <main class="main-content">
+            <section class="upload-section">
+                <h2>Carga tu foto</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    <div class="upload-placeholder">
+                        <p>📷 Arrastra una imagen aquí o haz clic para seleccionar</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <h2>Vista previa</h2>
+                <img id="previewImage" src="" alt="Preview" class="preview-image">
+                <button class="btn btn-primary" id="analyzeBtn">Analizar</button>
+                <button class="btn btn-secondary" id="resetBtn">Cambiar imagen</button>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Resultados</h2>
+                <div id="resultsContent" class="results-content">
+                    <div class="loading">Analizando...</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Outfit Recommender. Aplicación Progressive Web App</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

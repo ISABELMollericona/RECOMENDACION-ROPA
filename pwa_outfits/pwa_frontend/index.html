@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#6B4CE8">
+    <meta name="description" content="Recomendador inteligente de outfits con IA basado en clima y ubicación">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/assets/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icon-192.png">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="/css/styles.css">
+    
+    <title>Outfit Recommender - IA</title>
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>👗 Outfit Recommender</h1>
+                <p class="tagline">Tu estilista personal con IA</p>
+            </div>
+            <button id="installBtn" class="install-btn" style="display: none;">
+                📱 Instalar app
+            </button>
+        </header>
+
+        <!-- Nav Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="home">
+                <span class="icon">🏠</span>
+                <span class="label">Hoy</span>
+            </button>
+            <button class="tab-btn" data-tab="wardrobe">
+                <span class="icon">👔</span>
+                <span class="label">Guardarropa</span>
+            </button>
+            <button class="tab-btn" data-tab="history">
+                <span class="icon">📅</span>
+                <span class="label">Historial</span>
+            </button>
+            <button class="tab-btn" data-tab="settings">
+                <span class="icon">⚙️</span>
+                <span class="label">Ajustes</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Tab: Home (Outfit del día) -->
+            <section id="home" class="tab-content active">
+                <div class="container">
+                    <div class="card">
+                        <h2>Outfit de Hoy</h2>
+                        
+                        <!-- Estado de clima -->
+                        <div id="weatherSection" class="weather-section">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                                <p>Obteniendo ubicación y clima...</p>
+                            </div>
+                        </div>
+
+                        <!-- Outfit recomendado -->
+                        <div id="outfitSection" class="outfit-section" style="display: none;">
+                            <div class="weather-info">
+                                <h3 id="weatherTitle"></h3>
+                                <p id="weatherDesc"></p>
+                            </div>
+
+                            <div class="outfit-items">
+                                <h3>Tu outfit recomendado</h3>
+                                <div id="outfitItems" class="items-grid"></div>
+                            </div>
+
+                            <div class="outfit-explanation">
+                                <p id="explanation"></p>
+                                <div class="score">
+                                    <span>Score:</span>
+                                    <div class="score-bar">
+                                        <div id="scoreBar" class="score-fill"></div>
+                                    </div>
+                                    <span id="scoreValue">0%</span>
+                                </div>
+                            </div>
+
+                            <div class="outfit-feedback">
+                                <button id="likeBtn" class="btn btn-success">👍 Me encanta</button>
+                                <button id="dislikeBtn" class="btn btn-danger">👎 No me gusta</button>
+                            </div>
+                        </div>
+
+                        <!-- Botón para generar -->
+                        <button id="generateBtn" class="btn btn-primary full-width" style="display: none;">
+                            🎯 Generar nuevo outfit
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Wardrobe (Guardarropa) -->
+            <section id="wardrobe" class="tab-content">
+                <div class="container">
+                    <div class="card">
+                        <h2>Guardarropa</h2>
+
+                        <!-- Upload -->
+                        <div class="upload-section">
+                            <div class="upload-area" id="uploadArea">
+                                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                                <div class="upload-placeholder">
+                                    <span class="big-icon">📸</span>
+                                    <p>Arrastra fotos aquí o toca para seleccionar</p>
+                                </div>
+                            </div>
+                            <p class="upload-hint">Sube fotos de tu ropa. La IA las clasificará automáticamente.</p>
+                        </div>
+
+                        <!-- Filtros -->
+                        <div class="filters">
+                            <button class="filter-btn active" data-filter="all">Todo</button>
+                            <button class="filter-btn" data-filter="type">Tipo</button>
+                            <button class="filter-btn" data-filter="color">Color</button>
+                            <button class="filter-btn" data-filter="style">Estilo</button>
+                        </div>
+
+                        <!-- Galería de prendas -->
+                        <div id="garmentsList" class="garments-grid"></div>
+                        <p id="emptyWardrobe" class="empty-state">
+                            📭 Aún no hay prendas. ¡Sube tu primera foto!
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: History (Historial) -->
+            <section id="history" class="tab-content">
+                <div class="container">
+                    <div class="card">
+                        <h2>Historial de Outfits</h2>
+                        <div id="historyList" class="history-list"></div>
+                        <p id="emptyHistory" class="empty-state">
+                            📭 Aún no hay historial.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Settings (Ajustes) -->
+            <section id="settings" class="tab-content">
+                <div class="container">
+                    <div class="card">
+                        <h2>Ajustes</h2>
+
+                        <!-- Estadísticas -->
+                        <div class="settings-section">
+                            <h3>Estadísticas</h3>
+                            <div id="stats" class="stats-grid">
+                                <div class="stat">
+                                    <div class="stat-value" id="statGarments">0</div>
+                                    <div class="stat-label">Prendas</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value" id="statOutfits">0</div>
+                                    <div class="stat-label">Outfits</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Almacenamiento -->
+                        <div class="settings-section">
+                            <h3>Almacenamiento</h3>
+                            <p>Los datos se guardan localmente en tu dispositivo.</p>
+                            <button id="clearBtn" class="btn btn-danger">🗑️ Limpiar todo</button>
+                        </div>
+
+                        <!-- Información -->
+                        <div class="settings-section">
+                            <h3>Información</h3>
+                            <p>
+                                <strong>Versión:</strong> 1.0<br>
+                                <strong>Estado:</strong> ✅ Funcionando<br>
+                                <strong>Offline:</strong> ✅ Soportado
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>👗 Outfit Recommender • IA powered 🤖 • Solo localmente 🔒</p>
+        </footer>
+
+        <!-- Toast Notifications -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/utils.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

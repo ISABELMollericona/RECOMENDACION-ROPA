@@ -1,0 +1,56 @@
+# Garment types (one per line)
+camiseta
+camisa manga corta
+camisa manga larga
+polo
+blusa
+sudadera
+suéter
+chaqueta ligera
+chaqueta
+abrigo
+blazer
+jeans
+pantalón de vestir
+pantalón casual
+pantalón deportivo
+short
+falda corta
+falda larga
+vestido
+leggings
+jogger
+zapatillas deportivas
+zapatos formales
+botines
+botas
+sandalias
+tacones
+mocasines
+impermeable
+cortaviento
+parka
+gabardina
+capa
+gorra
+gorro
+bufanda
+lentes de sol
+cinturón
+reloj
+accesorio
+
+# Colors (one per line)
+rojo
+azul
+verde
+amarillo
+naranja
+púrpura
+rosa
+marrón
+negro
+blanco
+gris
+beige
+celeste

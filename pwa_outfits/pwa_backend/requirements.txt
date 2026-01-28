@@ -1,0 +1,31 @@
+# Backend Dependencies
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.5
+Flask-CORS==4.0.0
+python-dotenv==1.0.0
+
+# Image Processing
+Pillow==10.0.0
+opencv-python==4.8.0.76
+numpy==1.24.3
+pandas==2.0.3
+
+# Database
+SQLAlchemy==2.0.20
+
+# HTTP Requests
+requests==2.31.0
+
+# AI/ML for training and classification
+tensorflow==2.13.0
+keras==2.13.1
+scikit-learn==1.3.1
+
+# Development
+pytest==7.4.0
+pytest-cov==4.1.0
+black==23.9.1
+flake8==6.1.0
+
+# Production
+gunicorn==21.2.0
